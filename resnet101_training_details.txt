@@ -1,0 +1,22 @@
+ResNet101 Improved Training Strategy for Cyberbullying Detection
+
+To achieve higher accuracy on our specific cyberbullying dataset using the ResNet101 architecture, we employed several key training strategies aimed at maximizing feature extraction while preventing overfitting:
+
+1. Transfer Learning with Pre-trained Weights:
+We initialized the ResNet101 backbone with weights pre-trained on the massive ImageNet dataset. This allowed the model to start with a strong foundational understanding of visual features (edges, textures, shapes), significantly speeding up convergence and improving accuracy compared to training from scratch.
+
+2. Custom Classification Head:
+We removed the original fully connected layers of the baseline model and attached a custom, densely connected classification head tailored to our distinct cyberbullying classes. This head utilizes Dropout layers, which randomly deactivate a portion of neurons during training, forcing the network to learn more robust features and preventing it from memorizing the specific training images.
+
+3. Partial Fine-Tuning Strategy:
+- Stage 1 (Feature Extraction Setup): Initially, we froze the entire ResNet101 convolutional base, training only our newly added classification head. This setup allowed the new layers to learn how to map the existing, highly-optimized ResNet features to our specific classes without causing destructive gradient updates to the pre-trained weights.
+- Stage 2 (Targeted Fine-Tuning): After the classification head was stabilized, we "unfroze" the top convolutional blocks of the backbone. We resumed training with a lower learning rate. This allowed the higher-level feature extractors to adapt to the specific visual nuances of cyberbullying content, dramatically boosting our final accuracy.
+
+4. Dynamic Learning Rate Scheduling:
+We implemented an adaptive learning rate approach (ReduceLROnPlateau). When the validation loss plateaued and stopped improving, the learning rate was automatically fractionalized. This allowed the optimizer to take smaller steps when close to the optimal solution, finding a better minimum in the loss landscape.
+
+5. Early Stopping Mechanism:
+To ensure the model generalized well to unseen data, we actively monitored the validation accuracy. Training was automatically halted if the validation accuracy did not improve for consecutive epochs. We then restored the "best" weights from the optimal epoch, entirely avoiding a scenario where the model became overfitted in the late stages of training.
+
+6. Strict Image Preprocessing:
+Instead of standard normalization, all images were explicitly preprocessed using the specific function expected by the ResNet architecture (e.g., zero-centering color channels based on pre-computed dataset means). This ensured all incoming data was distributed exactly as the foundational network expected.

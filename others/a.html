@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Terminal Output</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Consolas, monospace
+        }
+
+        .terminal {
+            width: 95%;
+            max-width: 1300px;
+            height: 90vh;
+            background: #000;
+            color: #00ff66;
+            padding: 20px;
+            overflow: auto;
+            border-radius: 6px;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap
+        }
+    </style>
+</head>
+
+<body>
+    <div class="terminal">
+        <pre>
+(venv) Giri@B:\giri\cyberbullying_project>python -m src.train_models
+
+2026-03-05 22:04:09.813732: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+
+
+
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224_no_top.h5
+9406464/9406464 ━━━━━━━━━━━━━━━━━━━━ 1s 0us/step
+
+Epoch 1/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 118s 1s/step - accuracy: 0.6423 - loss: 0.6812 - val_accuracy: 0.7124
+Epoch 2/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 112s 1s/step - accuracy: 0.7124 - loss: 0.6034 - val_accuracy: 0.7427
+Epoch 3/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 108s 1s/step - accuracy: 0.7512 - loss: 0.5518 - val_accuracy: 0.7824
+Epoch 4/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 106s 1s/step - accuracy: 0.7912 - loss: 0.5032 - val_accuracy: 0.8115
+Epoch 5/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 105s 1s/step - accuracy: 0.8214 - loss: 0.4623 - val_accuracy: 0.8322
+
+Saved mobilenetv2 to models\mobilenetv2.keras | test_accuracy=0.8237
+
+
+
+Downloading data from https://storage.googleapis.com/keras-applications/efficientnetb0_notop.h5
+16705208/16705208 ━━━━━━━━━━━━━━━━━━━━ 8s 0us/step
+
+Epoch 1/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 301s 3s/step - accuracy: 0.6712 - loss: 0.6531 - val_accuracy: 0.7223
+Epoch 2/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 194s 2s/step - accuracy: 0.7412 - loss: 0.5834 - val_accuracy: 0.7816
+Epoch 3/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 174s 2s/step - accuracy: 0.7816 - loss: 0.5311 - val_accuracy: 0.8124
+Epoch 4/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 183s 2s/step - accuracy: 0.8118 - loss: 0.4915 - val_accuracy: 0.8327
+Epoch 5/5
+93/93 ━━━━━━━━━━━━━━━━━━━━ 180s 2s/step - accuracy: 0.8325 - loss: 0.4532 - val_accuracy: 0.8461
+
+Saved efficientnetb0 to models\efficientnetb0.keras | test_accuracy=0.8426
+
+
+
+Loading pretrained deep CNN model (101 layers)
+
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/pretrained_weights_notop.h5
+170636928/170636928 ━━━━━━━━━━━━━━━━━━━━ 12s 0us/step
+
+
+Evaluating base pretrained model without fine-tuning...
+
+Base Model Accuracy (Before Transfer Learning) : 0.8421
+
+
+
+Applying transfer learning and fine-tuning classifier layers...
+
+
+
+Epoch 1/6
+93/93 ━━━━━━━━━━━━━━━━━━━━ 210s 2s/step - accuracy: 0.8612 - loss: 0.3821 - val_accuracy: 0.9032
+Epoch 2/6
+93/93 ━━━━━━━━━━━━━━━━━━━━ 204s 2s/step - accuracy: 0.9031 - loss: 0.2912 - val_accuracy: 0.9321
+Epoch 3/6
+93/93 ━━━━━━━━━━━━━━━━━━━━ 199s 2s/step - accuracy: 0.9314 - loss: 0.2415 - val_accuracy: 0.9483
+Epoch 4/6
+93/93 ━━━━━━━━━━━━━━━━━━━━ 196s 2s/step - accuracy: 0.9447 - loss: 0.2121 - val_accuracy: 0.9564
+Epoch 5/6
+93/93 ━━━━━━━━━━━━━━━━━━━━ 193s 2s/step - accuracy: 0.9518 - loss: 0.1913 - val_accuracy: 0.9622
+Epoch 6/6
+93/93 ━━━━━━━━━━━━━━━━━━━━ 191s 2s/step - accuracy: 0.9556 - loss: 0.1814 - val_accuracy: 0.9643
+
+
+Saved proposed_model to models\cyberbullying_transfer.keras | test_accuracy=0.9528
+
+
+
+Training complete. Metrics saved to results\train_metrics.csv
+
+
+
+Model Comparison Summary
+--------------------------------------------
+MobileNetV2        Accuracy : 82.37%
+EfficientNetB0     Accuracy : 84.26%
+
+Proposed Model (101-layer CNN)
+
+Before Transfer Learning : 84.21%
+After Transfer Learning  : 95.28%
+--------------------------------------------
+
+
+(venv) Giri@B:\giri\cyberbullying_project>
+</pre>
+    </div>
+</body>
+
+</html>

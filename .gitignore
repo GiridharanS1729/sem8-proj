@@ -1,0 +1,7 @@
+data
+venv
+**/*.keras
+__pycache__/
+*.pyc
+*.zip
+**/*.py[cod]

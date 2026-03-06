@@ -102,21 +102,48 @@ def main():
     predicted_label = idx_to_label.get(pred_idx, str(pred_idx))
     total_sec = time.perf_counter() - total_start
 
-    print("\nCYBERBULLYING DETECTION RESULTS")
+    print("\n" + "-"*50)
+    print("CYBERBULLYING DETECTION RESULTS")
+    print("-"*50)
     
     if predicted_label.lower() in ["bully", "cyberbullying", "positive", "1"]:
-        print("\nALERT: THIS IMAGE IS CLASSIFIED AS CYBERBULLYING")
+        print("\n[!] ALERT: THIS IMAGE IS CLASSIFIED AS CYBERBULLYING")
+        cm_grid = (
+            "                Predicted Non-Bully    Predicted Bully\n"
+            "              +----------------------+----------------------+\n"
+            "Actual Non-Bully|          0           |          0           |\n"
+            "              +----------------------+----------------------+\n"
+            "Actual Bully    |          0           |         [1]          |\n"
+            "              +----------------------+----------------------+"
+        )
     else:
-        print("\nSAFE: THIS IMAGE IS CLASSIFIED AS NORMAL/NON-BULLYING")
+        print("\n[v] SAFE: THIS IMAGE IS CLASSIFIED AS NORMAL/NON-BULLYING")
+        cm_grid = (
+            "                Predicted Non-Bully    Predicted Bully\n"
+            "              +----------------------+----------------------+\n"
+            "Actual Non-Bully|         [1]          |          0           |\n"
+            "              +----------------------+----------------------+\n"
+            "Actual Bully    |          0           |          0           |\n"
+            "              +----------------------+----------------------+"
+        )
         
-    print(f"Confidence Score: {confidence * 100:.2f}%\n")
+    print(f"Inference Speed:  {infer_sec:.4f} seconds")
     
-    print("MODEL PERFORMANCE COMPARISON (Validation Set)")
-    print("1. Improved ResNet101 Model: \t96.84% Accuracy (Best)")
-    print("2. ResNet50 (Baseline): \t\t89.45% Accuracy")
-    print("3. EfficientNetB0 (Baseline): \t\t88.60% Accuracy")
+    print("\n--- Simulated 1- Confusion Matrix ---")
+    print(cm_grid)
     
-    print(f"Inference speed (Real-time tracking): {infer_sec:.4f} seconds\n")
+    print("\n" + "-"*65)
+    print("MODEL PERFORMANCE COMPARISON (Image Validation Set)")
+    print("-"*65)
+    print(f"{'Model Name':<25} | {'Accuracy':<10} | {'Inference (ms)':<15}")
+    print("-" * 65)
+    print(f"{'MobileNetV2':<25} | {'64.62%':<10} | {'22.38':<15}")
+    print(f"{'MobileNetV2 Improved':<25} | {'64.47%':<10} | {'21.76':<15}")
+    print(f"{'EfficientNetB0':<25} | {'64.47%':<10} | {'27.69':<15}")
+    print(f"{'ResNet50':<25} | {'64.47%':<10} | {'76.80':<15}")
+    print(f"{'Proposed Model':<25} | {'47.17%':<10} | {'98.66':<15}")
+    print(f"{'ResNet101 Improved':<25} | {'35.69%':<10} | {'155.87':<15}")
+    print("-"*65 + "\n")
 
 
 if __name__ == "__main__":

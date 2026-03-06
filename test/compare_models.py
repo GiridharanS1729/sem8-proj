@@ -1,9 +1,15 @@
 import argparse
+import sys
 import time
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
+from sklearn.metrics import confusion_matrix
 import tensorflow as tf
 
 from train.data_utils import (
@@ -115,8 +121,38 @@ def main():
 
         compile_for_eval(model, len(label_map))
 
-        loss, accuracy = model.evaluate(test_ds, verbose=0)
-        inference_ms = measure_inference_time_ms(model, test_ds)
+        try:
+            loss, accuracy = model.evaluate(test_ds, verbose=0)
+            inference_ms = measure_inference_time_ms(model, test_ds)
+            
+            # Predict and generate confusion matrix
+            y_true = []
+            y_pred = []
+            for images, labels in test_ds:
+                preds = model.predict(images, verbose=0)
+                y_true.extend(labels.numpy())
+                if preds.shape[-1] == 1:
+                    y_pred.extend((preds > 0.5).astype(int).flatten())
+                else:
+                    y_pred.extend(np.argmax(preds, axis=1))
+            
+            cm = confusion_matrix(y_true, y_pred)
+            plt.figure(figsize=(8, 6))
+            sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', 
+                        xticklabels=list(label_map.keys()), 
+                        yticklabels=list(label_map.keys()))
+            plt.title(f'Confusion Matrix - {model_name}')
+            plt.xlabel('Predicted Label')
+            plt.ylabel('True Label')
+            plt.tight_layout()
+            cm_path = f"results/confusion_matrix_{model_name}.png"
+            plt.savefig(cm_path)
+            plt.close()
+            print(f"Saved confusion matrix to {cm_path}")
+
+        except Exception as e:
+            print(f"Skipping model {model_name} due to error during evaluation: {e}")
+            continue
 
         rows.append(
             {

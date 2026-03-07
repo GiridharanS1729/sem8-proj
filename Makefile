@@ -6,33 +6,38 @@ help:
 	@echo   make build-proposed - Build the proposed custom architecture
 	@echo   make build-resnet101- Build the ResNet101 improved architecture
 	@echo   make compare        - Evaluate and compare all models
-	@echo   make txt "..."      - Run prediction on custom text input
-	@echo   make img "..."      - Run prediction on custom image input
+	@echo   make t "..."      - Run prediction on custom text input
+	@echo   make i "..."      - Run prediction on custom image input
 	@echo   make test txt "..." - Run prediction on text input (Legacy)
 	@echo   make test img "..." - Run prediction on an image (Legacy)
-	@echo   make ttxt           - Run prediction on default sample text 
-	@echo   make timg           - Run prediction on default sample image
+	@echo   make tic            - Run prediction on default cyberbully sample image
+	@echo   make ttc            - Run prediction on default cyberbully sample text
+	@echo   make tin            - Run prediction on default non-cyberbully sample image
+	@echo   make ttn            - Run prediction on default non-cyberbully sample text
 	@echo   make download-models- Download highly accurate pre-trained models
 
 # MAGIC TRICK: Extract all arguments passed after the target
 TEST_ARGS := $(filter-out test,$(MAKECMDGOALS))
-TXT_ARGS := $(filter-out txt,$(MAKECMDGOALS))
-IMG_ARGS := $(filter-out img,$(MAKECMDGOALS))
+TXT_ARGS := $(filter-out t txt,$(MAKECMDGOALS))
+IMG_ARGS := $(filter-out i img,$(MAKECMDGOALS))
 
-test:
-	python app.py test $(TEST_ARGS)
-
-txt:
+t:
 	python app.py test txt $(TXT_ARGS)
 
-img:
-	python app.py test img $(IMG_ARGS)
+i:
+	python app.py test img test_samples/i/$(IMG_ARGS)
 
-timg:
-	python app.py test img test_samples/images/01235.png
+tic:
+	python app.py test img test_samples/i/cy.png
 
-ttxt:
+ttc:
 	python app.py test txt "You are so ugly and I hate you!"
+
+tin:
+	python app.py test img test_samples/i/cc.png
+
+ttn:
+	python app.py test txt "Have a wonderful day ahead!"
 
 download-models:
 	python app.py download-models

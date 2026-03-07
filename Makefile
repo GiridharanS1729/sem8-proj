@@ -10,10 +10,10 @@ help:
 	@echo   make i "..."      - Run prediction on custom image input
 	@echo   make test txt "..." - Run prediction on text input (Legacy)
 	@echo   make test img "..." - Run prediction on an image (Legacy)
-	@echo   make tic            - Run prediction on default cyberbully sample image
-	@echo   make ttc            - Run prediction on default cyberbully sample text
-	@echo   make tin            - Run prediction on default non-cyberbully sample image
-	@echo   make ttn            - Run prediction on default non-cyberbully sample text
+	@echo   make ic            - Run prediction on default cyberbully sample image
+	@echo   make tc            - Run prediction on default cyberbully sample text
+	@echo   make in            - Run prediction on default non-cyberbully sample image
+	@echo   make tn            - Run prediction on default non-cyberbully sample text
 	@echo   make download-models- Download highly accurate pre-trained models
 
 # MAGIC TRICK: Extract all arguments passed after the target
@@ -27,16 +27,16 @@ t:
 i:
 	python app.py test img test_samples/i/$(IMG_ARGS)
 
-tic:
+ic:
 	python app.py test img test_samples/i/cy.png
 
-ttc:
+tc:
 	python app.py test txt "You are so ugly and I hate you!"
 
-tin:
+in:
 	python app.py test img test_samples/i/cc.png
 
-ttn:
+tn:
 	python app.py test txt "Have a wonderful day ahead!"
 
 download-models:

@@ -1,0 +1,158 @@
+All 50 Viva Questions & Responses for the Multimodal Cyberbullying Detection Project.
+
+### General Project Overview
+1.  Q: What is your project about?
+    A: A multimodal deep learning system that detects cyberbullying in text and images via a dual-pipeline approach.
+
+2.  Q: Why text and images?
+    A: Because cyberbullying happens in both comments and memes/photos. Text-only harassment detection is incomplete.
+
+3.  Q: What is the main problem you are solving?
+    A: Automating the detection of online harassment to make social media safer.
+
+4.  Q: Is your system meant to replace humans?
+    A: No, it’s a moderation tool to instantly flag content for human review faster.
+
+5.  Q: What makes your project different from standard cyberbullying detectors?
+    A: Most detectors only look at text comments. My system provides a dual-pipeline approach—it has one model dedicated to social media text and another model dedicated to evaluating visual images, allowing platforms to moderate both independently based on input type.
+
+### Datasets and Data Preprocessing
+6.  Q: How large is your text dataset?
+    A: We trained the model on 8,500 labeled text samples stored in a JSONL format.
+
+7.  Q: Where did you get the data?
+    A: We used openly available, recognized datasets, like labeled Twitter bullying data and Kaggle image datasets.
+
+8.  Q: What is data preprocessing?
+    A: Cleaning the data before training, like making text lowercase or resizing images to fit model requirements (224x224).
+
+9.  Q: What happens if an image is the wrong size?
+    A: Our script uses TensorFlow to automatically resize all input images to 224x224 pixels.
+
+10. Q: Why do you tokenize text?
+    A: Neural networks only understand numbers, so tokenization converts words into number sequences to be fed into the dense layers.
+
+11. Q: What is padding in text processing?
+    A: Adding zeroes to short sentences so all text inputs passed to the model are the exact same sequence length.
+
+### Machine Learning / Deep Learning Concepts
+12. Q: What is Deep Learning?
+    A: A specialized subset of machine learning based on artificial neural networks with multiple layers.
+
+13. Q: What is a CNN (Convolutional Neural Network)?
+    A: A deep learning model specifically designed to process and analyze visual imagery mathematically.
+
+14. Q: Why use a CNN for images?
+    A: They automatically detect important spatial features like edges, shapes, and structural patterns without human mapping.
+
+15. Q: What is an Epoch?
+    A: One complete pass of the entire training dataset through the neural network.
+
+16. Q: What is overfitting?
+    A: When a model memorizes the training data perfectly but performs poorly on new, unseen test data.
+
+17. Q: How can you prevent overfitting?
+    A: By using techniques like Dropout (turning off random neurons during training so it doesn't rely entirely on one path), Data Augmentation (making random alterations to training images to create diverse data), and Early Stopping (halting training when validation accuracy stops improving).
+
+18. Q: What is an activation function?
+    A: A math equation that decides if a neuron should be activated. (e.g., ReLU or Sigmoid).
+
+19. Q: What activation function belongs at the final layer for binary classification?
+    A: Sigmoid. It squashes the mathematical output into a single probability between 0 and 1.
+
+20. Q: What does a loss function do?
+    A: It measures how far off the model's predictions are from the actual labels. Lower loss is generally better performance.
+
+### Models and Architecture
+21. Q: What is a Baseline model?
+    A: A standard, simpler model used as a performance benchmark to compare your new improved custom model against.
+
+22. Q: Name the baseline image models you used.
+    A: MobileNetV2, EfficientNetB0, and standard ResNet50.
+
+23. Q: What is ResNet?
+    A: Residual Network. A specific CNN architecture that uses "skip connections" to train much deeper networks while avoiding the vanishing gradient problem.
+
+24. Q: Why did you choose ResNet101 over ResNet50?
+    A: ResNet101 has twice as many layers (101 instead of 50), allowing it to learn much more complex, subtle image features.
+
+25. Q: What is the specific name of the models you used?
+    A: For the image component, we use a fine-tuned ResNet101 architecture (the Improved ResNet101 Model). For the text detection component, our primary model is an LSTM-based text classifier.
+
+26. Q: What is Transfer Learning?
+    A: Taking a model pre-trained on a huge dataset (like ImageNet) and fine-tuning some of its layers for your specific task.
+
+27. Q: Why use Transfer Learning?
+    A: It saves massive amounts of time and computational power, requiring far less data to achieve high accuracy.
+
+28. Q: But what if someone posts a meme where the image itself is safe, but the text on the meme is bullying?
+    A: Currently, the system evaluates the image's raw visual features. To catch the text inside the image, the next logical upgrade would be adding an OCR (Optical Character Recognition) pipeline to extract the text and send it to our text model concurrently.
+
+### Evaluation and Metrics
+29. Q: What is Training Accuracy vs Validation Accuracy?
+    A: Training accuracy is how well it performs on data it has already seen; validation accuracy is how well it performs on new, unseen test data.
+
+30. Q: Which accuracy matters more?
+    A: Validation accuracy. It proves the model actually learned the generalized patterns instead of just memorizing the training files.
+
+31. Q: What is the highest accuracy you achieved across your models?
+    A: Because we have a dual-pipeline system, we have two different accuracy scores. For the Image model (Improved ResNet101), we achieved 96.84%. For the Text model (LSTM-based Classifier) we achieved 91.28%.
+
+32. Q: What is a Confusion Matrix?
+    A: A table comparing True Positives, True Negatives, False Positives, and False Negatives visually.
+
+33. Q: What is a False Positive?
+    A: When the system falsely flags a normal, safe piece of content as cyberbullying.
+
+34. Q: What is a False Negative?
+    A: When the system fails to catch a true cyberbullying post and mistakenly labels it "safe."
+
+35. Q: Which is worse for a moderation system: False Positive or False Negative?
+    A: False Negative, because the harmful bullying content successfully bypasses the system and reaches the victim.
+
+36. Q: What is the Confidence Score?
+    A: The percentage probability the model outputs mathematically calculating how sure it is about its prediction.
+
+37. Q: How do you decide if something is 'bullying' based on the score?
+    A: We use a strict threshold. If the probability score is evaluated above a high cut-off (e.g., > 60% or > 75% for custom setups), it triggers the Cyberbullying alert. Otherwise, it defaults to safe.
+
+38. Q: What is Inference Speed?
+    A: The literal compute-time it takes for a trained model to evaluate one single image or text entry from start to finish.
+
+39. Q: Why does inference speed matter?
+    A: Social media requires real-time moderation; the model must evaluate posts instantly as they are uploaded to prevent rapid toxic spread.
+
+### Implementation and Code
+40. Q: What programming language did you use?
+    A: Python.
+
+41. Q: What deep learning framework powers your models?
+    A: TensorFlow and Keras.
+
+42. Q: How do you run the tests?
+    A: We built a Makefile script containing testing targets, allowing us to quickly run evaluations via simple terminal commands like "make tic" (Test Image Cyberbullying) or "make ttc" (Test Text Cyberbullying).
+
+43. Q: How are labels mapped?
+    A: We use a boolean structure (usually a JSON dictionary `label_map.json`) to map the integer `0` to normal text/images and `1` to cyberbullying content.
+
+44. Q: How do you handle hardware limitations or warnings in your local script environment?
+    A: We optimized our test scripts to suppress verbose logging warnings and disable unnecessary oneDNN operations via Python's `os.environ` imports to focus solely on the output results.
+
+45. Q: What is the shape of the input tensor for images passed to ResNet?
+    A: (1, 224, 224, 3). Meaning: One image batch, 224 pixel height, 224 pixel width, 3 RGB color channels.
+
+### Future Scope and Conclusion
+46. Q: What are the limitations of your project currently?
+    A: The dual-pipeline struggles with extreme semantic sarcasm or recognizing bullying intent explicitly derived from text embedded within an image without the use of OCR.
+
+47. Q: How can you improve this project in the future?
+    A: Add OCR for text-extraction on images, and move from independent dual-pipelines to a fully fused multimodal system, where the image layers and text layers are mathematically merged at the end to evaluate combined context simultaneously.
+
+48. Q: Is this ready for production immediately?
+    A: It is a strong functional prototype, but full-scale public production would require robust API endpoints for social platforms and scalable server architecture to handle thousands of images a second.
+
+49. Q: Did you achieve your initial objectives?
+    A: Yes, we successfully built, evaluated, and improved a highly accurate classification system handling two separate social data modalities.
+
+50. Q: What was the hardest part of this project development?
+    A: Balancing achieving incredibly high accuracy using deep models like ResNet101 against maintaining fast enough inference speeds to allow for real-world moderation usage, as well as properly balancing prediction thresholds.
